@@ -603,3 +603,32 @@ body.modal-open{overflow:hidden}
   footer{padding:44px 0 32px}
   footer .top{flex-direction:column;gap:20px;padding-bottom:28px}
 }
+
+/* =====================================================================
+   프로젝트 상세 — 세로형 화면: 좌우 여백 유지 + 글자 한 단계 작게
+   ===================================================================== */
+@media (orientation:portrait) and (max-width:1080px){
+  .proj-head.wrap,.proj-hero,.article,.result-links{--pm:clamp(28px,7vw,64px);width:calc(100% - var(--pm) * 2);max-width:800px;margin-left:auto;margin-right:auto}
+  .detail-head h1{font-size:40px}
+  .proj-hero{margin-top:36px}
+  .article{margin-top:56px}
+  .article .leadp{font-size:17px}
+  .article p,.days li,.dirs li{font-size:16px;line-height:1.8}
+  .days li::before,.dirs li::before{top:12px}
+  .article h3{font-size:24px;margin:52px 0 16px}
+  .article figcaption{font-size:13px}
+}
+@media (orientation:portrait) and (max-width:640px){
+  .detail-head{padding-top:36px}
+  .detail-head h1{font-size:28px;margin-top:14px}
+  .proj-head .meta{font-size:13px;gap:6px 20px;padding-top:18px}
+  .proj-hero{margin-top:28px;border-radius:12px}
+  .article{margin-top:40px}
+  .article .leadp{font-size:16px}
+  .article p,.days li,.dirs li{font-size:15px;line-height:1.75}
+  .days li::before,.dirs li::before{top:11px}
+  .article h3{font-size:20px;margin:40px 0 12px}
+  .article figure.boxed img{padding:24px 18px}
+  .rlink{padding:16px 18px}
+  .rlink b{font-size:16px}
+}
