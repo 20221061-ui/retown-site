@@ -141,10 +141,6 @@ function render(id, tabKey) {
   document.querySelectorAll('.tabs-pill button').forEach(b => b.addEventListener('click', () => render(current, b.dataset.tab)));
 }
 document.querySelectorAll('.person').forEach(b => b.addEventListener('click', () => render(b.dataset.id)));
-document.querySelectorAll('.matrix thead th[data-p]').forEach(th => {
-  th.style.cursor = 'pointer';
-  th.addEventListener('click', () => { render(th.dataset.p); document.getElementById('people').scrollIntoView({behavior:'smooth', block:'start'}); });
-});
 render(current);
 </script>
 </body>

@@ -290,8 +290,8 @@
 .matrix thead th.rowh{font-size:13px;color:var(--sub);font-weight:500}
 .matrix tfoot td,.matrix tfoot th{background:#FAFAFA;border-bottom:0;font-weight:700;font-size:16px}
 .matrix tfoot th.rowh{font-size:13px;color:var(--sub);font-weight:500}
-.matrix .av{width:40px;height:40px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;overflow:hidden}
-.matrix .av img{width:34px}
+.matrix .av{width:40px;height:40px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:end center;overflow:hidden}
+.matrix .av img{width:100%;display:block;margin-bottom:-1px}
 .matrix .per b{display:block;font-size:15px}.matrix .per small{font-size:12px;color:var(--sub);font-weight:400}
 .matrix .per.now b{color:var(--C)}
 .kbadge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;color:#fff;font-size:12px;font-weight:700;margin-right:10px;font-family:"IBM Plex Mono",monospace}
@@ -308,14 +308,14 @@
 .person{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--sub)}
 .person .ring{width:108px;height:108px;border-radius:50%;padding:4px;border:3px solid transparent;transition:border-color .25s,transform .25s var(--ease)}
 .person .ring span{display:grid;place-items:end center;width:100%;height:100%;border-radius:50%;overflow:hidden}
-.person .ring img{width:78%}
+.person .ring img{width:78%;display:block;margin-bottom:-1px}
 .person:hover .ring{transform:translateY(-4px)}
 .person[aria-selected="true"]{color:var(--ink);font-weight:700}
 .person[aria-selected="true"] .ring{border-color:var(--ink)}
 .panel{margin-top:32px;background:#fff;border:1px solid #EEE;border-radius:28px;padding:44px;display:grid;grid-template-columns:300px 1fr;gap:48px;box-shadow:0 10px 30px rgba(40,30,10,.05)}
 .prof{text-align:center}
 .prof .pic{width:150px;height:150px;border-radius:24px;margin:0 auto;display:grid;place-items:end center;overflow:hidden}
-.prof .pic img{width:88%}
+.prof .pic img{width:88%;display:block;margin-bottom:-1px}
 .prof h3{font-size:26px;font-weight:700;margin-top:16px}
 .prof .role{font-size:15px;color:var(--mute)}
 .prof blockquote{margin-top:24px;font-size:16px;line-height:1.7;font-weight:500;position:relative;padding:28px 4px}
@@ -380,6 +380,10 @@
 .tcard{position:relative;z-index:2;width:calc(25% * 1.26);min-width:250px;background:#fff;border:1px solid #E6E6E6;border-radius:14px;padding:16px 18px;text-align:left;box-shadow:0 2px 6px rgba(0,0,0,.04);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;display:block}
 .tcard:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.1);border-color:var(--acc)}
 .tcard:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* now-col sits over the lane background but behind headers, axis, labels and cards (Figma layer order) */
+.board .grid,.axis,.lane-label,.rows{position:relative;z-index:2}
+.lane-label{position:absolute}
+
 .tcard .c{font-size:12px;font-weight:700;color:var(--acc-d);font-family:"IBM Plex Mono",monospace}
 .tcard h4{font-size:17px;font-weight:700;line-height:1.35;margin-top:2px;padding-right:72px}
 .tcard p{font-size:13px;color:#555;margin-top:8px;line-height:1.6}
