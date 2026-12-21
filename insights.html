@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인사이트 · 오사카 공동 워크숍 — Re:Town 카드</title>
+<meta name="claude:search" content="Re:Town 카드는 도시 재생 정책 유형을 16장의 카드로 정리한 워크숍 툴킷 소개 사이트입니다. 홈에서는 부채꼴로 펼쳐지는 카드와 클릭하면 뒤집히는 유형 카드를 보고, 프로젝트 페이지에서 오사카 사키시마 공동 워크숍의 과정, 참여자 인터뷰 결과, 시기별 인사이트 타임라인을 탭으로 살펴봅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-left">
+      <a class="logo" href="index.html"><span class="logo-mark"><img src="assets/img/logo2.svg" alt=""></span>Re:Town 카드</a>
+      <nav class="menu" aria-label="주 메뉴">
+        <a href="index.html">홈</a>
+        <a href="projects.html" class="active" aria-current="page">프로젝트</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <a class="nav-guide" href="index.html#workshop">활용 가이드</a>
+      <a class="pill pdf" href="#" onclick="return false" title="PDF 준비 중">PDF ↓</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="res-hero">
+    <span class="hc hc1"><img src="assets/cards/S-01-front.png" alt=""></span>
+    <span class="hc hc2"><img src="assets/cards/E-01-front.png" alt=""></span>
+    <span class="hc hc3"><img src="assets/cards/C-04-front.png" alt=""></span>
+    <span class="hc hc4"><img src="assets/cards/G-01-front.png" alt=""></span>
+    <div class="ttl">
+      <div class="crumb"><a href="projects.html">프로젝트</a> › <a href="project-osaka.html">오사카 공동 워크숍</a></div>
+      <h1>인사이트</h1>
+      <p>주민들이 선택한 카드를 바탕으로<br>사키시마의 변화와 앞으로 필요한 방향을 정리했습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" style="--acc:#2F7D74">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">RESULT</div>
+        <h2>시기마다 어떤 카드를 골랐을까</h2>
+        <p>과거부터 미래까지, 어떤 유형의 카드가 선택되었는지 한눈에 살펴보세요.</p>
+      </div>
+      <div class="matrix" id="pmatrix"></div>
+    </div>
+  </section>
+
+  <section class="tl-sec" id="timeline" style="background:#FFFDF8">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">RESULT</div>
+        <h2>카드로 보는<br>사키시마의 과거·현재·미래</h2>
+        <p>인터뷰 참여자들이 선택한 카드를 시간의 흐름에 따라 모아,<br>사키시마의 변화와 앞으로 필요한 방향을 살펴봅니다.</p>
+      </div>
+      <div class="tl-tabs" role="tablist" aria-label="분야" id="tlTabs"></div>
+      <div class="board"><div class="board-inner" id="board"></div></div>
+      <div class="tl-legend">카드를 누르면 자세한 내용을 볼 수 있어요 ·
+        <span class="status" style="background:#E3F1E6;color:#2E7D46">성공</span>
+        <span class="status" style="background:#FBE3E3;color:#C0392B">실패</span>
+        <span class="status" style="background:#FFF4CC;color:#8A6A00">판단 유보</span>
+        <span class="status" style="background:#E4E9F8;color:#3550A8">필요</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="result-links" style="margin-top:0;padding-top:72px">
+    <a class="rlink" href="project-osaka.html"><span><small>오사카 공동 워크숍</small><b>← 프로젝트 글로</b></span></a>
+    <a class="rlink" href="interview.html"><span><small>참여자별로 다시 보기</small><b>인터뷰 결과 보러 가기</b></span><span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <div class="to-list"><a class="btn-line" href="projects.html">목록으로</a></div>
+</main>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="sheet"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="logo"><span class="logo-mark"><img src="assets/img/logo2.svg" alt=""></span>Re:Town 카드</span>
+        <p>성신여자대학교 서비스디자인 · 도시 고령화 글로벌 워크샵</p>
+      </div>
+      <div class="contact"><b>문의</b><a href="mailto:servicedesign@sungshin.ac.kr">servicedesign@sungshin.ac.kr</a></div>
+    </div>
+    <div class="bottom">© 2026 Re:Town 카드. All rights reserved.</div>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/insights.js"></script>
+</body>
+</html>
