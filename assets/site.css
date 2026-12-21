@@ -415,7 +415,7 @@
 .sheet .who b{display:block;font-size:15px}.sheet .who small{font-size:12px;color:var(--sub)}
 .sheet .quote{margin-top:14px;border-left:3px solid var(--acc);padding-left:18px}
 .sheet .quote p{font-size:16px;line-height:1.75;font-weight:500}
-.sheet .quote small{display:block;margin-top:8px;font-size:12px;color:var(--mute);line-height:1.6}
+.sheet .quote small{display:block;margin-top:8px;font-size:12px;color:var(--mute);line-height:1.6;word-break:normal;line-break:strict;overflow-wrap:anywhere}
 .sheet h5{font-size:13px;color:var(--sub);font-weight:700;margin-top:26px}
 .pbars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
 .pbars div{border-top:5px solid #ECECEC;padding-top:8px;font-size:13px;color:var(--mute)}
