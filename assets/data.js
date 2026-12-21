@@ -34,7 +34,7 @@ function cardFace(code, cls = '') {
 const DOT = { o:'#2E7D4F', p:'#C08419', g:'#4766A8', x:'#B23B3B' };
 const MINI = {
   'S-01':'pg', 'S-02':'oop', 'S-03':'gp', 'E-01':'opg', 'E-02':'ppp', 'E-03':'p',
-  'C-01':'oop', 'C-02':'og', 'C-03':'pp', 'C-04':'gp', 'C-05':'opp', 'C-06':'p',
+  'C-01':'oop', 'C-02':'og', 'C-03':'pp', 'C-04':'gp', 'C-05':'opp', 'C-06':'p', 'C-08':'',
   'G-01':'ogx', 'G-02':'pp', 'G-03':'xxx', 'G-04':'x', 'G-05':'',
 };
 function miniFace(code) {
