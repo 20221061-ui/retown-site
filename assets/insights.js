@@ -11,13 +11,13 @@ const PER_FROM = ['초기','과거','현재'], PER_TO = ['','','현재','미래'
     cells.forEach((a,i) => tot[i] += a.length);
     const n = cells.flat().length;
     return `<tr><th class="rowh" scope="row"><span class="kbadge" style="background:${c.color}">${k}</span>${c.name}</th>
-      ${cells.map((a,i) => `<td class="${i===2?'hl':''}">${a.length ? `<div class="code-chips" style="max-width:${i===2?220:140}px">${a.map(chip).join('')}</div>` : '<span class="dash">—</span>'}</td>`).join('')}
+      ${cells.map((a,i) => `<td>${a.length ? `<div class="code-chips" style="max-width:${i===2?220:140}px">${a.map(chip).join('')}</div>` : '<span class="dash">—</span>'}</td>`).join('')}
       <td><b>${n}장</b></td></tr>`;
   }).join('');
   document.getElementById('pmatrix').innerHTML = `<table>
-    <thead><tr><th class="rowh" scope="col">카드 유형</th>${PERIODS.map((p,i) => `<th scope="col" class="per ${i===2?'now hl':''}"><b>${p.short||p.key}</b><small>${p.sub}</small></th>`).join('')}<th scope="col">고른 카드 수</th></tr></thead>
+    <thead><tr><th class="rowh" scope="col">카드 유형</th>${PERIODS.map((p,i) => `<th scope="col" class="per"><b>${p.short||p.key}</b><small>${p.sub}</small></th>`).join('')}<th scope="col">고른 카드 수</th></tr></thead>
     <tbody>${rows}</tbody>
-    <tfoot><tr><th class="rowh" scope="row">고른 카드 수</th>${tot.map((n,i) => `<td class="${i===2?'hl':''}">${n}장</td>`).join('')}<td>${tot.reduce((a,b)=>a+b)}장</td></tr></tfoot></table>`;
+    <tfoot><tr><th class="rowh" scope="row">고른 카드 수</th>${tot.map(n => `<td>${n}장</td>`).join('')}<td>${tot.reduce((a,b)=>a+b)}장</td></tr></tfoot></table>`;
 })();
 
 /* ---------- 탭 + 시기별 타임라인 ---------- */
@@ -108,11 +108,10 @@ function openPopup(k, i) {
   const stakes = d.lead.length || d.support.length
     ? `<div class="stake">${d.lead.length ? `<div><b>주관</b>${d.lead.map(chip).join('')}</div>` : ''}${d.support.length ? `<div><b>${d.lead.length ? '보조' : '관련'}</b>${d.support.map(chip).join('')}</div>` : ''}</div>`
     : `<p class="stake-none">인터뷰에서 특정 이해관계자는 언급되지 않았어요.</p>`;
-  const others = (d.with || []).map(personById);
   sheet.style.setProperty('--acc', c.color); sheet.style.setProperty('--acc-d', c.dark); sheet.style.setProperty('--acc-l', c.light);
   sheet.innerHTML = `
     <div class="l">
-      <div class="cardimg">${cardFace(e.code)}</div>
+      <div class="cardimg">${miniFace(e.code)}</div>
       ${isNew ? '<p class="newnote">유형화 카드 16종에 없는 새로운 유형이에요.</p>' : ''}
       <p class="case">${e.text}</p>
       <div class="res">결과<br>${statusBadge(e.status)}</div>
@@ -121,8 +120,7 @@ function openPopup(k, i) {
       <button class="x" type="button" aria-label="닫기">×</button>
       <span class="cat-pill"><span class="kbadge">${k}</span>${c.name}</span>
       <h3 id="mTitle">${titleOf(e)}</h3>
-      <div class="who"><span class="av" style="background:${p.bg}"><img src="assets/avatars/${p.id}.svg" alt=""></span><span><b>${p.no} ${p.name}</b><small>${p.kind}</small></span>
-        ${others.length ? `<span class="with">함께 이야기한 참여자 ${others.map(o => `<em>${o.no} ${o.name}</em>`).join('')}</span>` : ''}</div>
+      <div class="who"><span class="av" style="background:${p.bg}"><img src="assets/avatars/${p.id}.svg" alt=""></span><span><b>${p.no} ${p.name}</b><small>${p.kind}</small></span></div>
       <div class="quote"><p>${d.ko}</p>${d.ja ? `<small>${d.ja}</small>` : ''}</div>
       <h5>시기별 내용</h5>
       <div class="pbars">${periods}</div>

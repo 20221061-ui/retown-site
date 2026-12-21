@@ -22,7 +22,7 @@
     </div>
     <div class="nav-right">
       <a class="nav-guide" href="index.html#workshop">활용 가이드</a>
-      <a class="pill pdf" href="#" onclick="return false" title="PDF 준비 중">PDF ↓</a>
+      <a class="pill pdf" href="#" onclick="return false" title="PDF 준비 중">PDF <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 21h16"/></svg></a>
     </div>
   </div>
 </header>
@@ -34,7 +34,6 @@
     <span class="hc hc3"><img src="assets/cards/C-04-front.png" alt=""></span>
     <span class="hc hc4"><img src="assets/cards/G-01-front.png" alt=""></span>
     <div class="ttl">
-      <div class="crumb"><a href="projects.html">프로젝트</a> › <a href="project-osaka.html">오사카 공동 워크숍</a></div>
       <h1>인터뷰 결과</h1>
       <p>주민들이 선택한 카드를 바탕으로<br>사키시마의 변화와 앞으로 필요한 방향을 정리했습니다.</p>
     </div>
@@ -63,11 +62,12 @@
     </div>
   </section>
 
-  <div class="result-links" style="margin-top:0;padding-top:72px">
-    <a class="rlink" href="project-osaka.html"><span><small>오사카 공동 워크숍</small><b>← 프로젝트 글로</b></span></a>
-    <a class="rlink" href="insights.html"><span><small>시기별로 다시 보기</small><b>인사이트 보러 가기</b></span><span class="arrow" aria-hidden="true">→</span></a>
+  <div class="res-nav-bg">
+  <nav class="res-nav" aria-label="결과 페이지 이동">
+    <a href="project-osaka.html"><span class="ar" aria-hidden="true">←</span><span><small>오사카 공동 워크숍</small><b>프로젝트 글로</b></span></a>
+    <a href="insights.html" class="next"><span><small>다음 결과</small><b>인사이트 보러 가기</b></span><span class="ar" aria-hidden="true">→</span></a>
+  </nav>
   </div>
-  <div class="to-list"><a class="btn-line" href="projects.html">목록으로</a></div>
 </main>
 
 <footer>
@@ -102,10 +102,9 @@ document.getElementById('matrix').innerHTML = `
 
 /* ---------- 참여자 선택 + 패널 ---------- */
 const TABS = [
-  { key:'성공',     label:'성공한 유형', icon:'✓' },
-  { key:'실패',     label:'실패한 유형', icon:'×' },
-  { key:'필요',     label:'필요한 유형', icon:'→' },
-  { key:'판단 유보', label:'판단 유보',   icon:'?' },
+  { key:'성공', label:'성공한 유형' },
+  { key:'실패', label:'실패한 유형' },
+  { key:'필요', label:'필요한 유형' },
 ];
 const quoteOf = id => Object.entries(POPUPS).find(([code, q]) => q.person === id);
 let current = PEOPLE[0].id, currentTab = null;
@@ -117,13 +116,11 @@ document.getElementById('people').innerHTML = PEOPLE.map(p => `
 
 function render(id, tabKey) {
   const p = personById(id);
-  const groups = Object.fromEntries(TABS.map(t => [t.key, []]));
-  p.picks.forEach(code => { const o = outcomeOf(code); if (o) groups[o].push(code); });
-  const tab = tabKey && groups[tabKey].length ? tabKey : (TABS.find(t => groups[t.key].length) || TABS[0]).key;
+  const groups = Object.fromEntries(TABS.map(t => [t.key, PANEL[id][t.key].cards]));
+  const tab = tabKey ? tabKey : (TABS.find(t => groups[t.key].length) || TABS[0]).key;
   current = id; currentTab = tab;
   const q = quoteOf(id);
   document.querySelectorAll('.person').forEach(b => b.setAttribute('aria-selected', String(b.dataset.id === id)));
-  document.querySelectorAll('.matrix [data-p]').forEach(td => td.classList.toggle('hl', td.dataset.p === id));
   document.getElementById('panel').innerHTML = `
     <div class="prof">
       <div class="pic" style="background:${p.bg}"><img src="assets/avatars/${p.id}.svg" alt=""></div>
@@ -134,12 +131,12 @@ function render(id, tabKey) {
     </div>
     <div>
       <div class="tabs-pill" role="tablist" aria-label="카드 결과">${TABS.map(t => `
-        <button type="button" role="tab" data-tab="${t.key}" aria-selected="${t.key === tab}">${t.icon} ${t.label} <span class="n">${groups[t.key].length}</span></button>`).join('')}
+        <button type="button" role="tab" data-tab="${t.key}" aria-selected="${t.key === tab}">${t.label}</button>`).join('')}
       </div>
       <div class="sel-cards">${groups[tab].length
-        ? groups[tab].map((code, i) => `<div class="sc" style="animation-delay:${i * 70}ms">${cardFace(code)}</div>`).join('')
-        : '<p class="empty">이 결과로 고른 카드가 없어요.</p>'}</div>
-      <p class="panel-note">${p.name} 님이 고른 카드 ${p.picks.length}장을, 인사이트 타임라인에 정리된 결과(성공·실패·필요·판단 유보)에 따라 나누어 보여 줍니다.</p>
+        ? groups[tab].map((code, i) => `<div class="sc" style="animation-delay:${i * 70}ms">${miniFace(code)}</div>`).join('')
+        : '<p class="empty">인터뷰에서 이 유형으로 꼽은 카드는 없었어요.</p>'}</div>
+      ${PANEL[id][tab].note ? `<p class="panel-note">${PANEL[id][tab].note}</p>` : ''}
     </div>`;
   document.querySelectorAll('.tabs-pill button').forEach(b => b.addEventListener('click', () => render(current, b.dataset.tab)));
 }

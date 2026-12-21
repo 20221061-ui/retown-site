@@ -22,7 +22,7 @@
     </div>
     <div class="nav-right">
       <a class="nav-guide" href="index.html#workshop">활용 가이드</a>
-      <a class="pill pdf" href="#" onclick="return false" title="PDF 준비 중">PDF ↓</a>
+      <a class="pill pdf" href="#" onclick="return false" title="PDF 준비 중">PDF <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 21h16"/></svg></a>
     </div>
   </div>
 </header>
@@ -34,7 +34,6 @@
     <span class="hc hc3"><img src="assets/cards/C-04-front.png" alt=""></span>
     <span class="hc hc4"><img src="assets/cards/G-01-front.png" alt=""></span>
     <div class="ttl">
-      <div class="crumb"><a href="projects.html">프로젝트</a> › <a href="project-osaka.html">오사카 공동 워크숍</a></div>
       <h1>인사이트</h1>
       <p>주민들이 선택한 카드를 바탕으로<br>사키시마의 변화와 앞으로 필요한 방향을 정리했습니다.</p>
     </div>
@@ -51,7 +50,7 @@
     </div>
   </section>
 
-  <section class="tl-sec" id="timeline" style="background:#FFFDF8">
+  <section class="tl-sec" id="timeline">
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow">RESULT</div>
@@ -60,20 +59,15 @@
       </div>
       <div class="tl-tabs" role="tablist" aria-label="분야" id="tlTabs"></div>
       <div class="board"><div class="board-inner" id="board"></div></div>
-      <div class="tl-legend">카드를 누르면 자세한 내용을 볼 수 있어요 ·
-        <span class="status" style="background:#E3F1E6;color:#2E7D46">성공</span>
-        <span class="status" style="background:#FBE3E3;color:#C0392B">실패</span>
-        <span class="status" style="background:#FFF4CC;color:#8A6A00">판단 유보</span>
-        <span class="status" style="background:#E4E9F8;color:#3550A8">필요</span>
-      </div>
     </div>
   </section>
 
-  <div class="result-links" style="margin-top:0;padding-top:72px">
-    <a class="rlink" href="project-osaka.html"><span><small>오사카 공동 워크숍</small><b>← 프로젝트 글로</b></span></a>
-    <a class="rlink" href="interview.html"><span><small>참여자별로 다시 보기</small><b>인터뷰 결과 보러 가기</b></span><span class="arrow" aria-hidden="true">→</span></a>
+  <div class="res-nav-bg">
+  <nav class="res-nav" aria-label="결과 페이지 이동">
+    <a href="project-osaka.html"><span class="ar" aria-hidden="true">←</span><span><small>오사카 공동 워크숍</small><b>프로젝트 글로</b></span></a>
+    <a href="interview.html" class="next"><span><small>다음 결과</small><b>인터뷰 결과 보러 가기</b></span><span class="ar" aria-hidden="true">→</span></a>
+  </nav>
   </div>
-  <div class="to-list"><a class="btn-line" href="projects.html">목록으로</a></div>
 </main>
 
 <div class="modal" id="modal" aria-hidden="true">
