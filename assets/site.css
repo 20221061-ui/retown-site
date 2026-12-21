@@ -478,3 +478,128 @@ body.modal-open{overflow:hidden}
 .mini-card .meta i{width:3.1cqw;height:3.1cqw;border-radius:50%;flex:none}
 .mini-card .meta em{font-style:normal;font-size:3.6cqw;color:#6D736F;margin-left:.6cqw}
 .mini-card .new{font-size:3.6cqw;font-weight:700;color:#fff;background:#24292A;border-radius:999px;padding:.4cqw 2.4cqw}
+
+/* ---------- 팝업 닫기 버튼 / 타임라인 시기 태그 (공통) ---------- */
+.sheet{position:relative;grid-template-columns:310px minmax(0,1fr)}
+.sheet>.x{z-index:3}
+.tcard .per-tag{display:none}
+
+/* =====================================================================
+   모바일 세로 화면 (≤640px)
+   ===================================================================== */
+@media (max-width:640px){
+  .wrap{width:calc(100% - 40px)}
+  /* nav */
+  .nav{height:64px}
+  .logo{font-size:16px;gap:8px}
+  .nav-left{gap:18px}.menu{gap:14px;font-size:14px}
+
+  /* home: hero fan */
+  .hero-inner{padding-top:40px}
+  .fan-stage{height:340px}
+  .fan{transform:scale(.56);top:28px}
+  .fan-card:hover .lift,.fan-card:focus-visible .lift{transform:translateY(-16px)}
+
+  /* home: type cards */
+  .flip{max-width:300px}
+
+  /* home: workshop steps — 시간 라벨을 위로, 본문은 전체 폭 */
+  .ws{padding:72px 0}
+  .ws .h2{font-size:28px}
+  .tips{gap:20px}
+  .steps{margin-top:40px;gap:28px}
+  .step{grid-template-columns:1fr}
+  .step .time{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+  .step .body{padding:4px 0 4px 16px;border-left-width:4px}
+  .step .pic{height:180px;margin-top:14px}
+  .step .pic img{height:180px;padding:16px 28px}
+
+  /* home: time bar — 막대 안에는 단계 번호만 */
+  .bar{height:48px}
+  .bar div{font-size:0;padding:0;align-items:center}
+  .bar div small{display:none}
+  .bar{counter-reset:s}
+  .bar div{counter-increment:s}
+  .bar div::before{content:counter(s);font-size:13px}
+  .ticks{font-size:11px}
+  .timebar .tb-note{text-align:left;line-height:1.5}
+
+  /* project detail */
+  .article{width:calc(100% - 40px);margin-top:48px}
+  .article p,.days li,.dirs li{font-size:16px}
+  .article h3{font-size:22px;margin:44px 0 14px}
+  .proj-hero{margin-top:32px;border-radius:12px}
+  .proj-head .meta{gap:8px 24px}
+  .result-links{width:calc(100% - 40px)}
+  .rlink{padding:18px 20px;gap:14px}
+  .rlink .ic{width:56px;height:56px}
+  .rlink .ic img{width:36px;height:36px}
+  .rlink b{font-size:17px}
+  .rlink small{font-size:12px}
+
+  /* result pages: hero + section heads */
+  .res-hero{height:200px}
+  .res-hero h1{font-size:30px}
+  .res-hero p{font-size:14px;padding:0 20px}
+  .sec-head h2{font-size:26px}
+  .sec-head p{font-size:15px}
+  .iv,.tl-sec{padding:64px 0}
+
+  /* interview: matrix — 첫 열 고정, 좁은 열 */
+  .matrix{margin-top:28px;border-radius:14px}
+  .matrix table{min-width:600px}
+  .matrix th,.matrix td{padding:12px 6px}
+  .matrix th.rowh{position:sticky;left:0;z-index:1;width:108px;padding-left:12px;font-size:13px;background:#fff;box-shadow:1px 0 0 #EFEFEF}
+  .matrix thead th.rowh,.matrix tfoot th.rowh{background:#FAFAFA}
+  .matrix .kbadge{width:20px;height:20px;font-size:11px;margin-right:6px}
+  .matrix .av{width:32px;height:32px}
+  .matrix thead th{font-size:12px}
+  .code-chip{font-size:11px;padding:2px 6px}
+
+  /* interview: people + panel */
+  .people{gap:14px 10px;margin-top:28px}
+  .person{width:calc(25% - 8px);font-size:12px;gap:4px}
+  .person .ring{width:68px;height:68px;padding:3px;border-width:2px}
+  .panel{padding:24px 16px;border-radius:20px;gap:24px}
+  .prof .pic{width:112px;height:112px;border-radius:18px}
+  .prof h3{font-size:22px}
+  .prof blockquote{font-size:15px;margin-top:16px}
+  .tabs-pill{flex-wrap:nowrap}
+  .tabs-pill button{padding:8px 12px;font-size:13px;white-space:nowrap}
+  .panel .sel-cards{gap:12px;min-height:0}
+  .sel-cards .sc{width:calc(50% - 6px);max-width:170px}
+  .panel-note{font-size:15px}
+
+  /* insights: 타임라인을 세로 카드 목록으로 */
+  .tl-tabs{gap:0;margin-top:28px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  .tl-tab{padding:8px 12px 10px;font-size:14px;white-space:nowrap;flex:none}
+  .board{overflow:visible;margin-top:24px}
+  .board-inner{min-width:0}
+  .board .grid,.axis,.now-col,.lane .divs,.track,.track-l{display:none}
+  .lane{margin-top:0;padding:20px 14px;border-radius:16px}
+  .lane-label{position:static;width:auto;height:auto;margin-bottom:16px;padding-left:12px}
+  .lane-label .k{font-size:28px}
+  .rows{margin-left:0;gap:10px}
+  .row{min-height:0}
+  .tcard{width:100%;min-width:0;margin-left:0!important;padding:14px 16px}
+  .tcard h4{font-size:16px}
+  .tcard .per-tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;color:var(--acc-d);background:var(--acc-l);border-radius:999px;padding:2px 10px}
+
+  /* popup: 아래에서 올라오는 시트, 닫기 버튼 고정 */
+  .modal{padding:0;place-items:end center}
+  .sheet{grid-template-columns:minmax(0,1fr);width:100%;max-height:92vh;max-height:92dvh;border-radius:20px 20px 0 0;transform:translateY(40px)}
+  .sheet>.x{position:sticky;top:12px;grid-row:1;grid-column:1;justify-self:end;margin:12px 12px -52px 0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .sheet .l{grid-row:2;padding:28px 20px 20px}
+  .sheet .r{grid-row:3;padding:24px 20px 32px}
+  .sheet .l .cardimg{width:140px}
+  .sheet .l .res{margin-top:16px}
+  .sheet h3{font-size:22px;padding-right:0}
+  .sheet .quote p{font-size:15px}
+  .pbars{grid-template-columns:repeat(2,1fr)}
+
+  /* result pages bottom nav + footer */
+  .res-nav{padding:24px 0 56px}
+  .res-nav b{font-size:14px}
+  footer{padding:44px 0 32px}
+  footer .top{flex-direction:column;gap:20px;padding-bottom:28px}
+}

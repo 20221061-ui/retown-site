@@ -58,6 +58,7 @@ function rowHTML(e, i, k) {
     ${track}
     <button class="tcard" type="button" data-k="${k}" data-i="${i}" style="${cardPos}" aria-haspopup="dialog">
       <span class="c">${e.code}</span>${statusBadge(e.status)}
+      <span class="per-tag">${e.from !== e.to ? `${PERIODS[e.from].key} → ${PERIODS[e.to].key}` : PERIODS[e.col].key}</span>
       <h4>${titleOf(e)}</h4>
       <p>${e.text}</p>
     </button>
@@ -110,6 +111,7 @@ function openPopup(k, i) {
     : `<p class="stake-none">인터뷰에서 특정 이해관계자는 언급되지 않았어요.</p>`;
   sheet.style.setProperty('--acc', c.color); sheet.style.setProperty('--acc-d', c.dark); sheet.style.setProperty('--acc-l', c.light);
   sheet.innerHTML = `
+    <button class="x" type="button" aria-label="닫기">×</button>
     <div class="l">
       <div class="cardimg">${miniFace(e.code)}</div>
       ${isNew ? '<p class="newnote">유형화 카드 16종에 없는 새로운 유형이에요.</p>' : ''}
@@ -117,7 +119,6 @@ function openPopup(k, i) {
       <div class="res">결과<br>${statusBadge(e.status)}</div>
     </div>
     <div class="r">
-      <button class="x" type="button" aria-label="닫기">×</button>
       <span class="cat-pill"><span class="kbadge">${k}</span>${c.name}</span>
       <h3 id="mTitle">${titleOf(e)}</h3>
       <div class="who"><span class="av" style="background:${p.bg}"><img src="assets/avatars/${p.id}.svg" alt=""></span><span><b>${p.no} ${p.name}</b><small>${p.kind}</small></span></div>
