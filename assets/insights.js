@@ -96,33 +96,38 @@ if (deepLinked) setTimeout(() => section.scrollIntoView(), 50);
 const modal = document.getElementById('modal'), sheet = document.getElementById('sheet');
 let lastFocus = null;
 function openPopup(k, i) {
-  const e = TIMELINE[k][i], c = CAT[k], d = e.popup ? POPUPS[e.popup] : null;
+  const e = TIMELINE[k][i], c = CAT[k], d = POPUPS[e.popup];
   const isNew = NEW_CODES.includes(e.code);
-  const p = d && personById(d.person);
+  const p = personById(d.person);
+  const focus = d.focus || [e.col];
   const periods = PERIODS.map((per, j) => {
-    const span = j >= e.from && j <= e.to;
-    const on = d ? d.periods[j] !== '—' : span;
-    const focus = d ? d.focus.includes(j) : j === e.col;
-    const txt = d ? d.periods[j] : (j === e.col ? '카드가 놓인 시기' : span ? '이어짐' : '—');
-    return `<div class="${on ? 'on' : ''} ${focus ? 'focus' : ''}"><b>${per.short || per.key}</b>${txt}</div>`;
+    const txt = d.periods[j];
+    return `<div class="${txt !== '—' ? 'on' : ''} ${focus.includes(j) ? 'focus' : ''}"><b>${per.short || per.key}</b>${txt}</div>`;
   }).join('');
+  const chip = s => `<span style="--dot:${STAKE_COLOR[s] || 'var(--acc)'}">${s}</span>`;
+  const stakes = d.lead.length || d.support.length
+    ? `<div class="stake">${d.lead.length ? `<div><b>주관</b>${d.lead.map(chip).join('')}</div>` : ''}${d.support.length ? `<div><b>${d.lead.length ? '보조' : '관련'}</b>${d.support.map(chip).join('')}</div>` : ''}</div>`
+    : `<p class="stake-none">인터뷰에서 특정 이해관계자는 언급되지 않았어요.</p>`;
+  const others = (d.with || []).map(personById);
   sheet.style.setProperty('--acc', c.color); sheet.style.setProperty('--acc-d', c.dark); sheet.style.setProperty('--acc-l', c.light);
   sheet.innerHTML = `
     <div class="l">
       <div class="cardimg">${cardFace(e.code)}</div>
       ${isNew ? '<p class="newnote">유형화 카드 16종에 없는 새로운 유형이에요.</p>' : ''}
+      <p class="case">${e.text}</p>
       <div class="res">결과<br>${statusBadge(e.status)}</div>
     </div>
     <div class="r">
       <button class="x" type="button" aria-label="닫기">×</button>
       <span class="cat-pill"><span class="kbadge">${k}</span>${c.name}</span>
       <h3 id="mTitle">${titleOf(e)}</h3>
-      ${p ? `<div class="who"><span class="av" style="background:${p.bg}"><img src="assets/avatars/${p.id}.svg" alt=""></span><span><b>${p.no} ${p.name}</b><small>${p.role}</small></span></div>
-             <div class="quote"><p>${d.ko}</p><small>${d.ja}</small></div>` : ''}
-      <p class="desc2">${e.text}</p>
+      <div class="who"><span class="av" style="background:${p.bg}"><img src="assets/avatars/${p.id}.svg" alt=""></span><span><b>${p.no} ${p.name}</b><small>${p.kind}</small></span>
+        ${others.length ? `<span class="with">함께 이야기한 참여자 ${others.map(o => `<em>${o.no} ${o.name}</em>`).join('')}</span>` : ''}</div>
+      <div class="quote"><p>${d.ko}</p>${d.ja ? `<small>${d.ja}</small>` : ''}</div>
       <h5>시기별 내용</h5>
       <div class="pbars">${periods}</div>
-      ${d ? `<h5>이해관계자</h5><div class="stake"><div><b>주관</b>${d.lead.map(s => `<span>${s}</span>`).join('')}</div><div><b>보조</b>${d.support.map(s => `<span>${s}</span>`).join('')}</div></div>` : ''}
+      <h5>이해관계자</h5>
+      ${stakes}
     </div>`;
   lastFocus = document.activeElement;
   modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.classList.add('modal-open');
