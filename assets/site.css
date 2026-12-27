@@ -632,3 +632,88 @@ body.modal-open{overflow:hidden}
   .rlink{padding:16px 18px}
   .rlink b{font-size:16px}
 }
+
+/* ---------- PDF 내려받기 메뉴 ---------- */
+.pdf-menu{position:relative}
+.pdf-menu summary{list-style:none;cursor:pointer}
+.pdf-menu summary::-webkit-details-marker{display:none}
+.pdf-menu[open] summary{border-color:var(--ink)}
+.pdf-list{position:absolute;right:0;top:calc(100% + 8px);min-width:148px;padding:6px;background:#fff;border:1px solid #DDD;border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.pdf-list a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;font-size:14px;color:var(--ink)}
+.pdf-list a:hover,.pdf-list a:focus-visible{background:var(--bg)}
+.pdf-list b{font-size:12px;font-weight:700;color:var(--sub);width:20px}
+
+/* ---------- 카드 보는 법 ---------- */
+.guide{border-bottom:1px solid #F0EEE7}
+.guide-cards{display:flex;justify-content:center;gap:56px;margin-top:56px}
+.gcard{position:relative;width:320px}
+.g-front{margin-left:200px}
+.g-back{margin-right:200px;margin-top:72px}
+.gc-img img{width:100%;border-radius:16px;box-shadow:0 0 0 1px #E1DECF}
+.gcard figcaption{margin-top:14px;font-size:14px;color:var(--sub)}
+.gcard ol{list-style:none;position:absolute;left:0;top:0;width:100%;aspect-ratio:640/896;pointer-events:none}
+.gcard li{position:absolute;top:var(--y);display:flex;align-items:center;transform:translateY(-50%);font-size:15px;font-weight:700;white-space:nowrap}
+.gcard li i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-style:normal;font-weight:700;display:grid;place-items:center}
+.gcard li span{padding:0 10px}
+.gcard li::after{content:"";height:1px;background:var(--ink);width:44px}
+.gcard li::before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.g-front li{right:calc(100% - 12px);flex-direction:row}
+.g-front li span{order:-1}
+.g-front li::before{right:-3px}
+.g-front li[style*="--in"]{right:calc(100% - var(--in))}
+.g-front li[style*="--in"]::after{width:calc(44px + 320px * .84 - 12px)}
+.g-back li{left:calc(100% - 12px);flex-direction:row}
+.g-back li::after{order:-1}
+.g-back li::before{left:-3px}
+
+/* ---------- 이해관계자 카드 ---------- */
+.shc{border-top:1px solid #F0EEE7}
+.shc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px}
+.shc-grid div{min-height:138px;border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#111}
+.shc-grid b{font-size:24px;line-height:1.35;font-weight:700}
+.shc-grid span{margin-top:4px;font-size:14px;font-weight:500}
+.shc-grid .add{background:#FFAEAF}
+.shc-note{margin-top:16px;font-size:14px;color:var(--sub)}
+.shc-steps{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px}
+.shc-steps li{counter-increment:st;border-top:2px solid var(--ink);padding-top:16px}
+.shc-steps li::before{content:counter(st);font-weight:700;font-size:15px;color:var(--sub)}
+.shc-steps h3{font-size:18px;font-weight:700;margin-top:4px}
+.shc-steps p{margin-top:6px;font-size:15px;color:#555}
+.shc-q{display:grid;grid-template-columns:1fr 3fr;gap:24px;margin-top:56px;align-items:start}
+.shc-q h3{font-size:18px;font-weight:700;padding-top:8px}
+.shc-q ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px}
+.shc-q li{background:#F0F0F2;border-radius:24px;padding:10px 20px;font-size:15px;font-weight:500}
+
+@media (max-width:1080px){
+  /* 라벨을 카드 밖 선 대신 카드 위 번호 + 아래 목록으로 */
+  .guide-cards{gap:40px}
+  .g-front,.g-back{margin:0}
+  .gcard ol{position:static;aspect-ratio:auto;margin-top:14px;display:grid;gap:8px}
+  .gcard li,.g-front li,.g-back li,.g-front li[style*="--in"]{position:static;transform:none;right:auto;left:auto}
+  .gcard li span,.g-front li span{order:0}
+  .gcard li::after{display:none}
+  .gcard .gc-img{position:relative}
+  .gcard{position:relative}
+  .gcard li::before{content:attr(data-n)}
+  .gcard li::before,.g-front li::before,.g-back li::before{top:calc(var(--cw) * 1.4 * var(--yn));width:22px;height:22px;font-size:12px;color:#fff;display:grid;place-items:center;transform:translateY(-50%);box-shadow:0 0 0 2px #fff}
+  .g-front li::before{left:-11px;right:auto}
+  .g-back li::before{right:-11px;left:auto}
+  .gcard{--cw:320px}
+  .shc-grid,.shc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shc-q{grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:760px){
+  .guide-cards{flex-direction:column;align-items:center;gap:56px}
+}
+@media (max-width:640px){
+  .nav-right{display:flex}
+  .nav-guide{display:none}
+  .gcard{--cw:280px;width:280px}
+  .shc-grid{gap:12px;margin-top:40px}
+  .shc-grid div{min-height:104px;padding:12px 8px}
+  .shc-grid b{font-size:18px}
+  .shc-grid span{font-size:12px}
+  .shc-steps{grid-template-columns:1fr;gap:20px;margin-top:40px}
+  .shc-q{margin-top:40px}
+}
+.pdf-note{padding:6px 12px 8px;font-size:12px;line-height:1.5;color:var(--sub)}

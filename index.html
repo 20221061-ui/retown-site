@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261221l">
+<link rel="stylesheet" href="assets/site.css?v=20261223b">
 </head>
 <body>
 
@@ -24,7 +24,13 @@
     </div>
     <div class="nav-right">
       <a class="nav-guide" href="#workshop">활용 가이드</a>
-      <a class="pill pdf" href="#" onclick="return false" title="PDF 준비 중">PDF <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 21h16"/></svg></a>
+      <details class="pdf-menu">
+        <summary class="pill pdf" aria-label="가이드 PDF 내려받기">PDF <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 21h16"/></svg></summary>
+        <div class="pdf-list">
+          <a href="assets/pdf/ReTown-Card-Guide_KO.pdf" download><b>KO</b>한국어</a>
+          <a href="assets/pdf/ReTown-Card-Guide_JP.pdf" download lang="ja"><b>JP</b>日本語</a>
+        </div>
+      </details>
     </div>
   </div>
 </header>
@@ -58,6 +64,39 @@
   </div>
 </section>
 
+<!-- ===== Card guide (책자 28–29p) ===== -->
+<section class="sec guide" id="guide">
+  <div class="wrap">
+    <h2 class="h2">카드 보는 법</h2>
+    <p class="desc">앞면에는 유형의 이름과 해결 방법을, 뒷면에는 실제 사례와 결과를 담았습니다.</p>
+    <div class="guide-cards">
+      <figure class="gcard g-front">
+        <div class="gc-img"><img src="assets/cards/S-01-front.png" alt="S-01 압축도시형 카드 앞면"></div>
+        <figcaption>앞면 · Front</figcaption>
+        <ol>
+          <li data-n="1" style="--y:5.6%;--yn:0.056"><i>1</i><span>카드 번호</span></li>
+          <li data-n="2" style="--y:29%;--yn:0.290"><i>2</i><span>그림</span></li>
+          <li data-n="3" style="--y:58.5%;--yn:0.585"><i>3</i><span>분야</span></li>
+          <li data-n="4" style="--y:65.3%;--yn:0.653"><i>4</i><span>유형</span></li>
+          <li data-n="5" style="--y:79%;--yn:0.790"><i>5</i><span>유형에 대한 설명</span></li>
+          <li data-n="6" style="--y:93.5%;--yn:0.935;--in:84%"><i>6</i><span>사례 결과 상태 표시</span></li>
+        </ol>
+      </figure>
+      <figure class="gcard g-back">
+        <div class="gc-img"><img src="assets/cards/S-01-back.png" alt="S-01 압축도시형 카드 뒷면"></div>
+        <figcaption>뒷면 · Back</figcaption>
+        <ol>
+          <li data-n="1" style="--y:8%;--yn:0.080"><i>1</i><span>분야 탭</span></li>
+          <li data-n="2" style="--y:27%;--yn:0.270"><i>2</i><span>유형과 설명</span></li>
+          <li data-n="3" style="--y:51%;--yn:0.510"><i>3</i><span>사례 진행 결과</span></li>
+          <li data-n="4" style="--y:61.5%;--yn:0.615"><i>4</i><span>사례 설명</span></li>
+          <li data-n="5" style="--y:94%;--yn:0.940"><i>5</i><span>카드 번호</span></li>
+        </ol>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ===== Card type index ===== -->
 <section class="sec" id="types">
   <div class="wrap">
@@ -68,6 +107,40 @@
 </section>
 
 <div id="typeSections"></div>
+
+<!-- ===== Stakeholder cards (책자 80–81p) ===== -->
+<section class="sec shc" id="stakeholders">
+  <div class="wrap">
+    <h2 class="h2">이해관계자 카드</h2>
+    <p class="desc">고른 유형을 실행하려면 누가 필요한지, 각자 어떤 역할을 할지 이야기할 때 쓰는 카드 7장입니다.</p>
+    <div class="shc-grid">
+      <div style="background:#AEFFE5"><b>중앙 정부</b><span>Central Government</span></div>
+      <div style="background:#FFD1F3"><b>지방 자치 단체</b><span>Local Government</span></div>
+      <div style="background:#C3EAFE"><b>민간기업</b><span>Private Company</span></div>
+      <div style="background:#AEAFFF"><b>지역 주민</b><span>Local Residents</span></div>
+      <div style="background:#FFF3AE"><b>학교</b><span>School</span></div>
+      <div style="background:#FED5C3"><b>소셜 클럽</b><span>Social Club</span></div>
+      <div style="background:#E9FFAE"><b>비영리 단체</b><span>Nonprofit Organization</span></div>
+      <div class="add"><b>???</b><span>직접 추가 · Add Your Own</span></div>
+    </div>
+    <p class="shc-note">주어진 카드 외에 참여자가 생각한 다른 이해관계자가 있으면 직접 추가할 수 있어요.</p>
+    <ol class="shc-steps">
+      <li><h3>이해관계자 카드 소개</h3><p>카드를 펼쳐 두고 참여자에게 카드의 구성과 내용을 소개해요.</p></li>
+      <li><h3>사례별 이해관계자 선택</h3><p>앞서 고른 유형별로 관련된 이해관계자 카드를 고르도록 요청해요.</p></li>
+      <li><h3>카드 선택 이유 질문</h3><p>이해관계자를 고른 이유와 각 이해관계자의 역할을 물어요.</p></li>
+      <li><h3>참여자 답변 청취</h3><p>답변을 들으며 이해관계자 간의 관계와 중요도를 파악해요.</p></li>
+    </ol>
+    <div class="shc-q">
+      <h3>이렇게 물어보세요</h3>
+      <ul>
+        <li>이 유형을 실현하기 위해 어떤 이해관계자가 필요한가요?</li>
+        <li>각 이해관계자는 어떤 역할을 하나요?</li>
+        <li>이해관계자들은 서로 어떤 관계를 맺고 있나요?</li>
+        <li>가장 핵심적인 역할을 하는 이해관계자는 누구인가요?</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <!-- ===== Workshop process ===== -->
 <section class="ws" id="workshop">
@@ -273,5 +346,6 @@ if (location.hash.startsWith('#card-')) {
   window.addEventListener('load', () => setTimeout(() => jumpTo(code), 300));
 }
 </script>
+<script src="assets/nav.js?v=20261223b"></script>
 </body>
 </html>
