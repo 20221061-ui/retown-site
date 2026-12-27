@@ -684,7 +684,7 @@ body.modal-open{overflow:hidden}
 .shc-q ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px}
 .shc-q li{background:#F0F0F2;border-radius:24px;padding:10px 20px;font-size:15px;font-weight:500}
 
-@media (max-width:1080px){
+@media (max-width:1080px),(orientation:portrait){
   /* 라벨을 카드 밖 선 대신 카드 위 번호 + 아래 목록으로 */
   .guide-cards{gap:40px}
   .g-front,.g-back{margin:0}
@@ -699,8 +699,17 @@ body.modal-open{overflow:hidden}
   .g-front li::before{left:-11px;right:auto}
   .g-back li::before{right:-11px;left:auto}
   .gcard{--cw:320px}
+}
+@media (max-width:1080px){
   .shc-grid,.shc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .shc-q{grid-template-columns:1fr;gap:12px}
+}
+@media (orientation:portrait){
+  /* 세로 화면: 번호 설명을 2칸 3줄로 */
+  .gcard ol{grid-template-columns:46fr 54fr;gap:10px 8px}
+  .gcard li{font-size:14px}
+  .gcard li i{width:22px;height:22px;font-size:12px}
+  .gcard li span{padding:0 0 0 6px}
 }
 @media (max-width:760px){
   .guide-cards{flex-direction:column;align-items:center;gap:56px}
@@ -717,3 +726,5 @@ body.modal-open{overflow:hidden}
   .shc-q{margin-top:40px}
 }
 .pdf-note{padding:6px 12px 8px;font-size:12px;line-height:1.5;color:var(--sub)}
+/* 아주 좁은 휴대폰(320px대): 상단 바가 넘치지 않게 PDF 버튼 축소 */
+@media (max-width:350px){.pdf-menu .pill.pdf{padding-left:10px;padding-right:10px}.pdf-menu .pill.pdf svg,.pdf-menu .pill.pdf img{display:none}}
