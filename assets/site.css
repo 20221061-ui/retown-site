@@ -40,7 +40,7 @@
   .city-label{font-size:14px;font-weight:500;color:var(--sub);margin-bottom:10px}
   .city-btns{display:flex;gap:8px;flex-wrap:wrap}
   .city-btn{display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;border:1px solid #DDD;background:#fff;border-radius:999px;font-weight:500;font-size:15px;transition:border-color .2s,transform .2s}
-  .city-btn .flag-jp{width:24px;height:16px;border-radius:2px;background:radial-gradient(circle at 50% 50%,#BC002D 4.6px,#fff 5.1px);box-shadow:0 0 0 1px #DDD}
+  .city-btn .flag-jp{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#BC002D 5.4px,#fff 6px);box-shadow:0 0 0 1px #DDD}
   .city-btn .arr{color:var(--sub);margin-left:4px}
   .city-btn:hover{border-color:var(--ink);transform:translateY(-1px)}
   .city-btn[aria-disabled="true"]{cursor:default}
@@ -768,3 +768,31 @@ html[lang=ja] .pbars div.focus b::after{content:"中心"}
 @media (max-width:340px){html[lang=ja] .nav .pill{padding-left:8px;padding-right:8px}.nav-right{gap:6px}html[lang=ja] .nav-left{gap:8px}html[lang=ja] .menu{gap:8px}}
 @media (min-width:1081px){html[lang=ja] .hero .lead{font-size:15px}}
 html[lang=ja] .mini-card .lab b{font-size:6.6cqw;letter-spacing:-.01em}
+
+/* ---------- 영어 화면 ---------- */
+html[lang=en] :is(body,.panel-note){word-break:normal;overflow-wrap:break-word}
+html[lang=en] p{text-wrap:pretty}
+html[lang=en] .axis .ev{width:78px;font-size:11px;white-space:normal}
+html[lang=en] .mini-card .lab b{font-size:6.8cqw;line-height:1.12;white-space:normal}
+html[lang=en] .pbars div.focus b::after{content:"Focus"}
+html[lang=en] .matrix th.rowh{width:226px;font-size:14px}
+html[lang=en] :is(.matrix thead,.matrix tfoot) th.rowh{font-size:13px}
+@media (max-width:640px){
+  html[lang=en] .menu{font-size:13px;gap:10px}
+  html[lang=en] .matrix th.rowh{width:112px;font-size:12px;white-space:normal;line-height:1.35}
+  html[lang=en] .matrix tbody th.rowh .kbadge{display:grid;margin-bottom:4px}
+}
+@media (max-width:420px){html[lang=en] .nav .lt{display:none}html[lang=en] .nav-left{gap:12px}}
+@media (min-width:1081px){
+  html[lang=en] .hero h1{font-size:clamp(38px,3.5vw,48px);letter-spacing:-.035em}
+  html[lang=en] .hero .lead{font-size:16px;max-width:min(440px,33vw)}
+}
+@media (max-width:360px){
+  html[lang=en] .gcard li{font-size:12px}
+  html[lang=en] .rlink :is(small,b){white-space:normal}
+}
+html[lang=en] .shc-grid div:not(.add) span{display:none}  /* 영어 이름이 두 번 나오지 않게 */
+@media (max-width:1080px){  /* 연표 이름이 겹치지 않게 두 줄로 엇갈려 배치 */
+  html[lang=en] .axis{height:142px}
+  html[lang=en] .axis .ev:nth-of-type(odd) i{margin-bottom:58px}
+}
