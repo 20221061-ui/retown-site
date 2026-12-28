@@ -93,17 +93,18 @@
     for (const a of ATTRS) { const v = el.getAttribute(a); if (v && HANGUL.test(v)) attr(el, a, t(norm(v))); }
     if (el.tagName === 'IMG') {
       const v = el.getAttribute('src') || '';
-      const card = lang === 'ja' ? 'assets/cards/ja/$1' : '$&';      // 한국어 카드에는 영어가 함께 적혀 있어 그대로 사용
-      attr(el, 'src', v.replace(/^assets\/cards\/([SECG]-\d\d-(?:front|back)\.png)$/, card)
+      /* 카드: 일본어·영어 화면 모두 일본어/영어가 함께 적힌 카드를 사용 */
+      attr(el, 'src', v.replace(/^assets\/cards\/([SECG]-\d\d-(?:front|back)\.png)$/, 'assets/cards/ja/$1')
                        .replace(/^assets\/img\/(result-\w+\.png)$/, `assets/img/${lang}/$1`));
     }
     /* 카드 보는 법: 일본어 카드는 글자 위치가 달라 번호 위치와 이름을 따로 가짐 (data-ja="이름|세로 위치%") */
-    const g = lang === 'ja' && el.getAttribute('data-ja');
+    const g = el.getAttribute('data-ja');
     if (g === '-') { if (!el.hidden) { el.hidden = true; undo.push(() => { el.hidden = false; }); } }   // 일본어 카드에 없는 항목
     else if (g && el.querySelector('span')) {
       const [label, y] = g.split('|'), span = el.querySelector('span'), style = el.getAttribute('style'), was = span.textContent;
-      el.style.setProperty('--y', y + '%'); el.style.setProperty('--yn', y / 100); span.textContent = label;
-      undo.push(() => { el.setAttribute('style', style); span.textContent = was; });
+      el.style.setProperty('--y', y + '%'); el.style.setProperty('--yn', y / 100);
+      if (lang === 'ja') span.textContent = label;                // 영어 이름은 사전(EN)에서 바뀜
+      undo.push(() => { el.setAttribute('style', style); if (span.textContent === label) span.textContent = was; });
     }
   }
   function walk(node) {
