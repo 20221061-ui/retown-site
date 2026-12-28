@@ -24,3 +24,17 @@ document.querySelectorAll('.pdf-menu').forEach(menu => {
     }
   }));
 });
+
+/* TOP 버튼: 화면을 내리면 오른쪽 아래에 나타나고, 누르면 맨 위로 이동 */
+{
+  const top = document.createElement('button');
+  top.className = 'to-top'; top.type = 'button'; top.setAttribute('aria-label', '맨 위로');
+  top.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>TOP';
+  document.body.append(top);
+  const update = () => top.classList.toggle('on', window.scrollY > 300);
+  window.addEventListener('scroll', update, { passive: true }); update();
+  top.addEventListener('click', () => {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
+  });
+}

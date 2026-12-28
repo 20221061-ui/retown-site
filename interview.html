@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261228d">
-<script src="assets/i18n-ja.js?v=20261228d"></script>
-<script src="assets/i18n.js?v=20261228d"></script>
+<link rel="stylesheet" href="assets/site.css?v=20261228e">
+<script src="assets/i18n-ja.js?v=20261228e"></script>
+<script src="assets/i18n.js?v=20261228e"></script>
 </head>
 <body>
 <header class="nav">
@@ -24,7 +24,6 @@
     </div>
     <div class="nav-right">
       <a class="nav-guide" href="index.html#workshop">활용 가이드</a>
-      <button class="pill lang" type="button" data-no-i18n lang="ja" aria-label="日本語で表示"><span class="full">日本語</span><span class="short">JP</span></button>
       <details class="pdf-menu">
         <summary class="pill pdf" aria-label="가이드 PDF 내려받기">PDF <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 21h16"/></svg></summary>
         <div class="pdf-list">
@@ -32,6 +31,7 @@
           <a href="assets/pdf/ReTown-Card-Guide_JP.pdf" download lang="ja"><b>JP</b>日本語</a>
         </div>
       </details>
+      <button class="lang" type="button" role="switch" aria-checked="false" data-no-i18n aria-label="日本語で表示"><span>KO</span><span>JP</span></button>
     </div>
   </div>
 </header>
@@ -91,7 +91,7 @@
     <div class="bottom">© 2026 Re:Town Card. All rights reserved.</div>
   </div>
 </footer>
-<script src="assets/data.js?v=20261228d"></script>
+<script src="assets/data.js?v=20261228e"></script>
 <script>
 /* ---------- 참여자 × 카드 매트릭스 ---------- */
 const chip = code => { const c = CAT[catOf(code)];
@@ -152,6 +152,6 @@ function render(id, tabKey) {
 document.querySelectorAll('.person').forEach(b => b.addEventListener('click', () => render(b.dataset.id)));
 render(current);
 </script>
-<script src="assets/nav.js?v=20261228d"></script>
+<script src="assets/nav.js?v=20261228e"></script>
 </body>
 </html>

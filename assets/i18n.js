@@ -108,9 +108,8 @@
       mo.disconnect(); undo.reverse().forEach(f => f()); undo = [];
     }
     document.querySelectorAll('.lang').forEach(b => {
-      const toJa = lang === 'ko';
-      b.innerHTML = toJa ? '<span class="full">日本語</span><span class="short">JP</span>' : '<span class="full">한국어</span><span class="short">KO</span>';
-      b.lang = toJa ? 'ja' : 'ko'; b.setAttribute('aria-label', toJa ? '日本語で表示' : '한국어로 보기');
+      b.setAttribute('aria-checked', String(lang === 'ja'));
+      b.setAttribute('aria-label', lang === 'ko' ? '日本語で表示' : '한국어로 보기');
     });
   }
 
