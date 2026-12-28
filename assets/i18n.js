@@ -107,16 +107,17 @@
     } else {
       mo.disconnect(); undo.reverse().forEach(f => f()); undo = [];
     }
-    document.querySelectorAll('.lang').forEach(b => {
-      b.setAttribute('aria-checked', String(lang === 'ja'));
-      b.setAttribute('aria-label', lang === 'ko' ? '日本語で表示' : '한국어로 보기');
-    });
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   }
 
   apply();
   document.addEventListener('DOMContentLoaded', apply);
   document.addEventListener('click', e => {
-    if (e.target.closest('.lang')) { lang = lang === 'ja' ? 'ko' : 'ja'; save(lang);
+    const pick = e.target.closest('[data-lang]');
+    if (pick) {
+      const menu = pick.closest('details'); menu.open = false; menu.querySelector('summary').focus();
+      if (pick.dataset.lang === lang) return;
+      lang = pick.dataset.lang; save(lang);
       const u = new URL(location.href);
       if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(null, '', u); }
       apply(); return; }

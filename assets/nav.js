@@ -1,8 +1,11 @@
-/* PDF 내려받기 메뉴: 바깥을 누르거나 Esc를 누르면 닫힘 */
-document.querySelectorAll('.pdf-menu').forEach(menu => {
+/* 상단 팝업 메뉴(PDF·언어): 바깥을 누르거나 Esc를 누르면 닫힘 */
+document.querySelectorAll('.pdf-menu, .lang-menu').forEach(menu => {
   document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
   menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
+});
 
+/* PDF 내려받기 */
+document.querySelectorAll('.pdf-menu').forEach(menu => {
   /* 일반 웹(GitHub Pages)은 링크가 바로 내려받고, 클로드 아티팩트 안에서는 전용 저장 기능을 써야 함 */
   const inArtifact = !!(window.claude && window.claude.use);
   const note = document.createElement('p');

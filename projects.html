@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261228e">
-<script src="assets/i18n-ja.js?v=20261228e"></script>
-<script src="assets/i18n.js?v=20261228e"></script>
+<link rel="stylesheet" href="assets/site.css?v=20261228f">
+<script src="assets/i18n-ja.js?v=20261228f"></script>
+<script src="assets/i18n.js?v=20261228f"></script>
 </head>
 <body>
 <header class="nav">
@@ -31,7 +31,13 @@
           <a href="assets/pdf/ReTown-Card-Guide_JP.pdf" download lang="ja"><b>JP</b>日本語</a>
         </div>
       </details>
-      <button class="lang" type="button" role="switch" aria-checked="false" data-no-i18n aria-label="日本語で表示"><span>KO</span><span>JP</span></button>
+      <details class="lang-menu">
+        <summary aria-label="언어 선택" title="언어 선택"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></summary>
+        <div class="pdf-list" data-no-i18n>
+          <button type="button" data-lang="ko" lang="ko"><b>KO</b>한국어</button>
+          <button type="button" data-lang="ja" lang="ja"><b>JP</b>日本語</button>
+        </div>
+      </details>
     </div>
   </div>
 </header>
@@ -74,6 +80,6 @@
     <div class="bottom">© 2026 Re:Town Card. All rights reserved.</div>
   </div>
 </footer>
-<script src="assets/nav.js?v=20261228e"></script>
+<script src="assets/nav.js?v=20261228f"></script>
 </body>
 </html>
