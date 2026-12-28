@@ -6,10 +6,10 @@
   const norm = s => s.replace(/\s+/g, ' ').trim();
   const HANGUL = /[가-힣]/;
 
-  /* ---------- 언어 저장 (저장이 막힌 환경에서는 주소의 ?lang= 으로 이어감) ---------- */
+  /* ---------- 언어 기억: 새로 들어오면 항상 한국어, 고른 언어는 그 탭에서 보는 동안만 유지 (저장이 막힌 환경에서는 주소의 ?lang= 으로 이어감) ---------- */
   let canStore = true;
-  const load = () => { try { return localStorage.getItem(KEY); } catch (e) { canStore = false; return null; } };
-  const save = v => { try { localStorage.setItem(KEY, v); } catch (e) { canStore = false; } };
+  const load = () => { try { return sessionStorage.getItem(KEY); } catch (e) { canStore = false; return null; } };
+  const save = v => { try { sessionStorage.setItem(KEY, v); } catch (e) { canStore = false; } };
   const saved = load(), asked = new URLSearchParams(location.search).get('lang');
   let lang = ['ja', 'en'].includes(asked || saved) ? asked || saved : 'ko';
   if (asked) save(lang);
