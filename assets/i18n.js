@@ -1,0 +1,129 @@
+/* 한국어/일본어 전환
+   페이지 코드는 한국어 그대로 두고, 화면에 나타나는 글자·이미지·접근성 라벨만 사전(i18n-ja.js)으로 바꾼다.
+   <head>에서 먼저 실행되어, 이후 추가되는 내용(탭·팝업 등)도 바로 바뀐다. */
+(() => {
+  const KEY = 'retown-lang', root = document.documentElement;
+  const norm = s => s.replace(/\s+/g, ' ').trim();
+  const HANGUL = /[가-힣]/;
+
+  /* ---------- 언어 저장 (저장이 막힌 환경에서는 주소의 ?lang= 으로 이어감) ---------- */
+  let canStore = true;
+  const load = () => { try { return localStorage.getItem(KEY); } catch (e) { canStore = false; return null; } };
+  const save = v => { try { localStorage.setItem(KEY, v); } catch (e) { canStore = false; } };
+  const saved = load(), asked = new URLSearchParams(location.search).get('lang');
+  let lang = (asked || saved) === 'ja' ? 'ja' : 'ko';
+  if (asked) save(lang);
+
+  /* ---------- 번역 ---------- */
+  const PATTERNS = [
+    [/^(\d+)장$/, m => `${m[1]}枚`],
+    [/^(\d+)분$/, m => `${m[1]}分`],
+    [/^(\d+)개 유형$/, m => `${m[1]}類型`],
+    [/^([SECG]) · (\d+)개 유형$/, m => `${m[1]} · ${m[2]}類型`],
+    [/^사례 (\d+)건$/, m => `事例${m[1]}件`],
+    [/^총 결과 (\d+)개$/, m => `全${m[1]}件`],
+    [/^(.+)까지 이어짐 ▶$/, m => `${t(m[1])}まで継続 ▶`],
+    [/^◀ (.+)부터 이어짐$/, m => `◀ ${t(m[1])}から継続`],
+    [/^(.+) — 카드 보러 가기$/, m => `${t(m[1])} — カードを見る`],
+    [/^(.+) 카드 뒤집기$/, m => `${t(m[1])} カードを裏返す`],
+    [/^(.+) 뒷면: 해결 방법과 사례$/, m => `${t(m[1])} 裏面：解決方法と事例`],
+    [/^(.+?)(?: 카드)? 앞면$/, m => `${t(m[1])} 表面`],
+    [/^(.+?)(?: 카드)? 뒷면$/, m => `${t(m[1])} 裏面`],
+    [/^(.+) \(NEW\)$/, m => `${t(m[1])} (NEW)`],
+    [/^← (.+)$/, m => `← ${t(m[1])}`],
+    [/^(\d\.|[SECG]-\d\d|P\d) (.+)$/, m => `${m[1]} ${t(m[2])}`],
+    [/^(.+) → (.+)$/, m => `${t(m[1])} → ${t(m[2])}`],
+  ];
+  let quotesReady = false;
+  function addQuotes() {            // 인터뷰 인용: 일본어 원문이 있으면 그대로 사용
+    if (quotesReady || typeof POPUPS === 'undefined') return;
+    const bare = s => norm(s.replace(/[“”]/g, ''));
+    for (const q of Object.values(POPUPS)) {
+      const ja = q.ja ? norm(q.ja) : JA[norm(q.ko)];
+      if (ja) { JA[norm(q.ko)] = ja; JA[bare(q.ko)] = bare(ja); }
+    }
+    quotesReady = true;
+  }
+  function t(s) {
+    if (Object.prototype.hasOwnProperty.call(JA, s)) return JA[s];
+    for (const [re, fn] of PATTERNS) { const m = s.match(re); if (m) return fn(m); }
+    return s;
+  }
+
+  /* ---------- 적용 / 되돌리기 ---------- */
+  const ATTRS = ['alt', 'aria-label', 'title'];
+  let undo = [];
+  const skip = el => !el || el.closest('script,style,[data-no-i18n]');
+  function text(n) {
+    if (!HANGUL.test(n.nodeValue) || skip(n.parentElement)) return;
+    const from = n.nodeValue, core = norm(from);
+    let to = t(core);
+    if (to === core) { addQuotes(); to = t(core); }
+    if (to === core) return;
+    const next = from.match(/^\s*/)[0] + to + from.match(/\s*$/)[0];
+    n.nodeValue = next; undo.push(() => { if (n.nodeValue === next) n.nodeValue = from; });
+  }
+  function attr(el, a, to) {
+    const from = el.getAttribute(a);
+    if (to === from) return;
+    el.setAttribute(a, to); undo.push(() => { if (el.getAttribute(a) === to) el.setAttribute(a, from); });
+  }
+  function element(el) {
+    if (skip(el)) return;
+    for (const a of ATTRS) { const v = el.getAttribute(a); if (v && HANGUL.test(v)) attr(el, a, t(norm(v))); }
+    if (el.tagName === 'IMG') {
+      const v = el.getAttribute('src') || '';
+      attr(el, 'src', v.replace(/^assets\/cards\/([SECG]-\d\d-(?:front|back)\.png)$/, 'assets/cards/ja/$1')
+                       .replace(/^assets\/img\/(result-\w+\.png)$/, 'assets/img/ja/$1'));
+    }
+    /* 카드 보는 법: 일본어 카드는 글자 위치가 달라 번호 위치와 이름을 따로 가짐 (data-ja="이름|세로 위치%") */
+    const g = el.getAttribute('data-ja');
+    if (g === '-') { if (!el.hidden) { el.hidden = true; undo.push(() => { el.hidden = false; }); } }   // 일본어 카드에 없는 항목
+    else if (g && el.querySelector('span')) {
+      const [label, y] = g.split('|'), span = el.querySelector('span'), style = el.getAttribute('style'), was = span.textContent;
+      el.style.setProperty('--y', y + '%'); el.style.setProperty('--yn', y / 100); span.textContent = label;
+      undo.push(() => { el.setAttribute('style', style); span.textContent = was; });
+    }
+  }
+  function walk(node) {
+    if (node.nodeType === 3) return text(node);
+    if (node.nodeType !== 1) return;
+    element(node);
+    const w = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    const list = []; while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(n => n.nodeType === 3 ? text(n) : element(n));
+  }
+  const mo = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.isConnected) walk(n); })));
+
+  function apply() {
+    root.lang = lang;
+    if (lang === 'ja') {
+      if (!document.getElementById('font-ja')) {
+        const l = document.createElement('link'); l.id = 'font-ja'; l.rel = 'stylesheet';
+        l.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap'; document.head.append(l);
+      }
+      walk(root);
+      mo.observe(root, { childList: true, subtree: true });
+    } else {
+      mo.disconnect(); undo.reverse().forEach(f => f()); undo = [];
+    }
+    document.querySelectorAll('.lang').forEach(b => {
+      const toJa = lang === 'ko';
+      b.innerHTML = toJa ? '<span class="full">日本語</span><span class="short">JP</span>' : '<span class="full">한국어</span><span class="short">KO</span>';
+      b.lang = toJa ? 'ja' : 'ko'; b.setAttribute('aria-label', toJa ? '日本語で表示' : '한국어로 보기');
+    });
+  }
+
+  apply();
+  document.addEventListener('DOMContentLoaded', apply);
+  document.addEventListener('click', e => {
+    if (e.target.closest('.lang')) { lang = lang === 'ja' ? 'ko' : 'ja'; save(lang);
+      const u = new URL(location.href);
+      if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(null, '', u); }
+      apply(); return; }
+    const a = e.target.closest('a[href]');
+    if (a && !canStore && /^[\w-]+\.html/.test(a.getAttribute('href'))) {
+      const u = new URL(a.href); u.searchParams.set('lang', lang); a.href = u.href;
+    }
+  }, true);
+})();
