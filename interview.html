@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261228i">
-<script src="assets/i18n-ja.js?v=20261228i"></script>
-<script src="assets/i18n-en.js?v=20261228i"></script>
-<script src="assets/i18n.js?v=20261228i"></script>
+<link rel="stylesheet" href="assets/site.css?v=20261230c">
+<script src="assets/i18n-ja.js?v=20261230c"></script>
+<script src="assets/i18n-en.js?v=20261230c"></script>
+<script src="assets/i18n.js?v=20261230c"></script>
 </head>
 <body>
 <header class="nav">
@@ -100,7 +100,7 @@
     <div class="bottom">© 2026 Re:Town Card. All rights reserved.</div>
   </div>
 </footer>
-<script src="assets/data.js?v=20261228i"></script>
+<script src="assets/data.js?v=20261230c"></script>
 <script>
 /* ---------- 참여자 × 카드 매트릭스 ---------- */
 const chip = code => { const c = CAT[catOf(code)];
@@ -108,7 +108,7 @@ const chip = code => { const c = CAT[catOf(code)];
 document.getElementById('matrix').innerHTML = `
   <table>
     <thead><tr><th class="rowh" scope="col">카드 유형</th>${PEOPLE.map(p => `
-      <th scope="col" data-p="${p.id}"><div class="av" style="background:${p.bg}"><img src="assets/avatars/${p.id}.svg" alt=""></div>${p.name}</th>`).join('')}</tr></thead>
+      <th scope="col" data-p="${p.id}"><div class="av" style="background:${p.bg}"><img src="assets/avatars/${p.id}.svg" alt=""></div>${p.no}</th>`).join('')}</tr></thead>
     <tbody>${Object.entries(CAT).map(([k,c]) => `
       <tr><th class="rowh" scope="row"><span class="kbadge" style="background:${c.color}">${k}</span>${c.name}</th>${PEOPLE.map(p => {
         const codes = p.picks.filter(x => catOf(x) === k);
@@ -120,8 +120,8 @@ document.getElementById('matrix').innerHTML = `
 
 /* ---------- 참여자 선택 + 패널 ---------- */
 const TABS = [
-  { key:'성공', label:'성공한 유형' },
-  { key:'실패', label:'실패한 유형' },
+  { key:'적용이 쉬움', label:'적용이 쉬운 유형' },
+  { key:'적용이 어려움', label:'적용이 어려운 유형' },
   { key:'필요', label:'필요한 유형' },
 ];
 const quoteOf = id => Object.entries(POPUPS).find(([code, q]) => q.person === id);
@@ -129,7 +129,7 @@ let current = PEOPLE[0].id, currentTab = null;
 
 document.getElementById('people').innerHTML = PEOPLE.map(p => `
   <button class="person" role="tab" type="button" data-id="${p.id}" aria-selected="false" aria-controls="panel">
-    <span class="ring"><span style="background:${p.bg}"><img src="assets/avatars/${p.id}.svg" alt=""></span></span>${p.name}
+    <span class="ring"><span style="background:${p.bg}"><img src="assets/avatars/${p.id}.svg" alt=""></span></span>${p.no}
   </button>`).join('');
 
 function render(id, tabKey) {
@@ -142,7 +142,7 @@ function render(id, tabKey) {
   document.getElementById('panel').innerHTML = `
     <div class="prof">
       <div class="pic" style="background:${p.bg}"><img src="assets/avatars/${p.id}.svg" alt=""></div>
-      <h3>${p.no} ${p.name}</h3>
+      <h3>${p.no}</h3>
       ${p.role ? `<div class="role">${p.role}</div>` : ''}
       ${q ? `<blockquote>${q[1].ko.replace(/[“”]/g,'')}</blockquote>`
           : `<blockquote class="empty">인터뷰 요약을 정리하고 있어요.</blockquote>`}
@@ -161,6 +161,6 @@ function render(id, tabKey) {
 document.querySelectorAll('.person').forEach(b => b.addEventListener('click', () => render(b.dataset.id)));
 render(current);
 </script>
-<script src="assets/nav.js?v=20261228i"></script>
+<script src="assets/nav.js?v=20261230c"></script>
 </body>
 </html>

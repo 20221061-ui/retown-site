@@ -121,7 +121,7 @@ function openPopup(k, i) {
     <div class="r">
       <span class="cat-pill"><span class="kbadge">${k}</span>${c.name}</span>
       <h3 id="mTitle">${titleOf(e)}</h3>
-      <div class="who"><span class="av" style="background:${p.bg}"><img src="assets/avatars/${p.id}.svg" alt=""></span><span><b>${p.no} ${p.name}</b><small>${p.kind}</small></span></div>
+      <div class="who"><span class="av" style="background:${p.bg}"><img src="assets/avatars/${p.id}.svg" alt=""></span><span><b>${p.no}</b><small>${p.kind}</small></span></div>
       <div class="quote"><p>${d.ko}</p>${d.ja ? `<small>${d.ja}</small>` : ''}</div>
       <h5>시기별 내용</h5>
       <div class="pbars">${periods}</div>

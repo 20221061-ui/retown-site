@@ -796,3 +796,6 @@ html[lang=en] .shc-grid div:not(.add) span{display:none}  /* 영어 이름이 �
   html[lang=en] .axis{height:142px}
   html[lang=en] .axis .ev:nth-of-type(odd) i{margin-bottom:58px}
 }
+
+/* 휴대폰: 길어진 결과 탭이 화면 폭 안에 한 줄로 들어가도록 */
+@media (max-width:480px){.tabs-pill{display:flex;width:100%;max-width:100%}.tabs-pill button{flex:1 1 auto;justify-content:center;padding-left:4px;padding-right:4px;font-size:clamp(11.5px,3.5vw,14px);white-space:nowrap}html[lang=ja] .tabs-pill button{font-size:clamp(10.5px,3.2vw,13px)}}
